@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Modelo entrenado (pesado, se regenera con train_model.py)
+model/*.keras
+model/*.h5
+
+# Salidas generadas
+output/*.png
+output/*.docx
+
+# Imagenes de prueba generadas (opcional: puedes versionarlas si quieres)
+# my_images/*.png
+
+# Datos de tensorflow_datasets
+tensorflow_datasets/
+
+# Sistema
+.DS_Store
+Thumbs.db

@@ -1,0 +1,24 @@
+# Dependencias del proyecto emnist_app
+# Python 3.14 — usar tf-nightly (tensorflow estable no soporta Python 3.14 aún)
+# Instalar con: pip install -r requirements.txt
+
+# TensorFlow (nightly para Python 3.14)
+tf-nightly
+
+# Datasets de TensorFlow
+tensorflow-datasets
+
+# Servidor web
+flask>=3.1.0
+
+# Procesamiento de imágenes
+pillow>=12.0.0
+
+# Cálculo numérico
+numpy>=2.0.0
+
+# Visualización
+matplotlib>=3.8.0
+
+# Generación de documentos Word
+python-docx>=1.1.0
