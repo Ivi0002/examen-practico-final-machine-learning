@@ -15,6 +15,7 @@ import io
 import base64
 import numpy as np
 import tensorflow as tf
+# pyrefly: ignore [missing-import]
 from flask import Flask, request, jsonify, render_template
 from PIL import Image
 
