@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 BASE = os.path.dirname(__file__)
 IMAGES_DIR = os.path.join(BASE, "my_images")
 
-LETTERS = ["A", "B", "C", "D", "E", "H", "R", "S"]
+LETTERS = [chr(i) for i in range(ord("A"), ord("Z") + 1)]
 
 
 def find_font(size):

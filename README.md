@@ -1,88 +1,59 @@
-# Reconocedor de Letras con EMNIST
+# Reconocedor de Letras Dibujadas (Examen Final)
 
-Aplicación en Python que entrena una red neuronal con el conjunto de datos
-**EMNIST** (split `letters`, A–Z) usando TensorFlow/Keras, y permite predecir
-letras a partir de imágenes propias o dibujadas en el navegador.
+Este proyecto es una aplicación sencilla que aprende a **reconocer letras escritas a mano (de la A a la Z)**. Puedes dibujar una letra con el mouse en una página web y el programa adivinará qué letra escribiste.
 
-Proyecto de examen final. Cumple los 8 requisitos y ambos entregables.
+---
 
-## Estructura
+## ¿Cómo funciona de forma sencilla?
 
-```
-emnist_app/
-├── train_model.py              # 1-3: entrena la red y evalúa con test de EMNIST
-├── preprocessing.py            # 4: escala de grises, resize 28x28, normalización, inversión
-├── predict_images.py           # 5-6: predice imágenes propias y muestra resultados
-├── server.py                   # 7-8: servidor Flask + endpoint de predicción
-├── templates/index.html        # 7: página con recuadro (canvas) para dibujar la letra
-├── generar_word.py             # entregable: documento Word con las predicciones
-├── generar_imagenes_prueba.py  # utilidad opcional para crear imágenes de prueba
-├── requirements.txt
-├── my_images/                  # coloca aquí tus imágenes (nombre = letra real, ej. A.png)
-├── model/                      # se guarda aquí el modelo entrenado
-└── output/                     # figuras y documento Word generados
-```
+1. **Aprende a leer letras**: Usa miles de ejemplos de letras escritas a mano para entrenar un cerebro artificial (modelo inteligente).
+2. **Prepara tu dibujo**: Cuando dibujas una letra, el programa cambia el tamaño del dibujo a un cuadro pequeño (28x28 píxeles) y acomoda los colores para que se vea claro.
+3. **Adivina la letra**: Compara lo que dibujaste con lo que aprendió y te dice qué letra es y qué tan seguro está.
 
-## Instalación
+---
 
+## ¿Para qué sirve cada archivo?
+
+* **`train_model.py`**: Es el archivo que "enseña" y entrena a la computadora a reconocer letras.
+* **`preprocessing.py`**: Es el asistente que arregla y prepara las imágenes (las centra, cambia de tamaño y ajusta los colores).
+* **`server.py`**: Inicia la página web donde puedes dibujar.
+* **`templates/index.html`**: Es la pantalla de la página web con el cuadro para dibujar.
+* **`predict_images.py`**: Revisa carpetas con imágenes guardadas y te muestra cuáles letras son.
+* **`generar_word.py`**: Crea un documento de Word con los resultados y las imágenes probadas.
+* **`generar_imagenes_prueba.py`**: Crea imágenes de prueba automáticas por si no tienes fotos guardadas.
+
+---
+
+## Pasos para usar el proyecto
+
+### Paso 1: Instalar lo necesario
+Abre la consola en la carpeta del proyecto y ejecuta:
 ```bash
-python -m venv venv
-source venv/bin/activate        # en Windows: venv\Scripts\activate
-pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-## Uso
-
-### 1. Entrenar el modelo (requiere descargar EMNIST la primera vez)
-
+### Paso 2: Enseñar al programa (Entrenar)
+Para crear el "cerebro" del reconocedor:
 ```bash
-python train_model.py
+.\.venv\Scripts\python.exe train_model.py
 ```
 
-Descarga EMNIST, entrena la red (Flatten → Dense 256 → Dense 128 → Dense 26)
-y guarda `model/emnist_model.keras`. Al final imprime la precisión sobre el
-conjunto de prueba.
-
-### 2. Predecir imágenes propias
-
-Coloca imágenes en `my_images/`. **El nombre del archivo debe empezar con la
-letra real** (ej. `A.png`, `letra_B.jpg`) para poder mostrar la etiqueta real.
-
-Si no tienes imágenes a mano, genera unas de prueba:
-
+### Paso 3: Abrir la página web para dibujar
+Para abrir la pantalla interactiva:
 ```bash
-python generar_imagenes_prueba.py
+.\.venv\Scripts\python.exe server.py
 ```
+Luego entra en tu navegador de internet a esta dirección:  
+👉 **http://127.0.0.1:5000**
 
-Luego:
+Dibuja cualquier letra en el cuadro blanco y presiona el botón **Predecir**.
 
+---
+
+## Crear el documento de entregable (Word)
+
+Si deseas generar el reporte de resultados en Word:
 ```bash
-python predict_images.py     # imprime resultados y guarda output/predicciones.png
+.\.venv\Scripts\python.exe generar_word.py
 ```
-
-### 3. Generar el documento Word (entregable)
-
-```bash
-python generar_word.py       # crea output/predicciones.docx
-```
-
-### 4. Servidor web con recuadro para dibujar
-
-```bash
-python server.py
-```
-
-Abre <http://127.0.0.1:5000>, dibuja una letra en el recuadro y presiona
-**Predecir**. El servidor procesa la imagen y devuelve la letra predicha con
-su probabilidad.
-
-## Notas sobre EMNIST
-
-- Se usa el split `letters` (26 clases, A–Z). Las etiquetas vienen 1..26 y se
-  ajustan a 0..25.
-- Las imágenes de EMNIST vienen transpuestas/espejadas; el preprocesamiento de
-  entrenamiento las reorienta.
-- El formato EMNIST es **trazo blanco sobre fondo negro**; el preprocesamiento
-  de imágenes propias invierte los colores automáticamente cuando detecta fondo
-  claro.
-```
+El archivo se guardará en la carpeta `output/predicciones.docx`.
